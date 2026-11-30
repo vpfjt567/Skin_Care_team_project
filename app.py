@@ -213,7 +213,33 @@ body,
     color: #FFFFFF !important;
     border: 1px solid #777777 !important;
 }
+/* Top-5 차트의 다운로드 및 데이터 복사 메뉴 숨김 */
+[data-testid="stElementToolbar"] button[aria-label*="Download" i],
+[data-testid="stElementToolbar"] button[title*="Download" i],
+.st-key-top5-chart [data-testid="stElementToolbar"] [aria-label*="Download" i],
+.st-key-top5-chart [data-testid="stElementToolbar"] [title*="Download" i],
+.st-key-top5-chart [data-testid="stElementToolbar"] [aria-label*="Show data" i],
+.st-key-top5-chart [data-testid="stElementToolbar"] [title*="Show data" i],
+.st-key-top5-chart [data-testid="stElementToolbar"] [aria-label*="Copy Vega-Lite" i],
+.st-key-top5-chart [data-testid="stElementToolbar"] [title*="Copy Vega-Lite" i],
+.st-key-top5-chart [data-testid="stElementToolbar"] [aria-label*="Copy Vega Lite" i],
+.st-key-top5-chart [data-testid="stElementToolbar"] [title*="Copy Vega Lite" i] {
+    display: none !important;
+}
 
+/* 전체 화면 버튼 디자인 통일 */
+[data-testid="stElementToolbar"] button[aria-label*="fullscreen" i],
+[data-testid="stElementToolbar"] button[title*="fullscreen" i] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #777777 !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stElementToolbar"] button[aria-label*="fullscreen" i] svg,
+[data-testid="stElementToolbar"] button[title*="fullscreen" i] svg {
+    color: #111111 !important;
+    opacity: 1 !important;
+}
 /* 1위 결과 카드 */
 .top-result {
     background-color: #FFFFFF;
@@ -532,7 +558,8 @@ def show_predictions(predictions):
         .properties(height=max(160, 42 * len(chart_data)))
     )
 
-    st.altair_chart(chart, use_container_width=True)
+    with st.container(key="top5-chart"):
+        st.altair_chart(chart, use_container_width=True)
 
     top_prediction = predictions[0]
 
