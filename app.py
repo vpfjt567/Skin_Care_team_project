@@ -72,6 +72,38 @@ body,
     color: #F5F5F5;
 }
 
+/* 다운로드 도구 모음 hover 툴팁은 밝은 바탕에 어두운 글씨로 표시 */
+[role="tooltip"],
+[data-baseweb="tooltip"] {
+    background-color: #FFFFFF !important;
+    color: #111111 !important;
+}
+
+[role="tooltip"] *,
+[data-baseweb="tooltip"] * {
+    color: #111111 !important;
+}
+
+/* 업로드된 파일 칩은 Streamlit의 BaseWeb tag 색상도 검정으로 고정 */
+[data-testid="stFileUploader"] [data-baseweb="tag"],
+[data-testid="stFileUploader"] [data-baseweb="tag"] * {
+    color: #111111 !important;
+}
+
+/* 이미지 다운로드 도구 모음의 버튼 글자와 아이콘 */
+[data-testid="stElementToolbarButton"],
+[data-testid="stElementToolbarButton"] *,
+[data-testid="stTooltipContent"],
+[data-testid="stTooltipContent"] * {
+    color: #111111 !important;
+}
+
+[data-testid="stElementToolbarButton"] svg,
+[data-testid="stElementToolbarButton"] svg * {
+    fill: #111111 !important;
+    stroke: #111111 !important;
+}
+
 /* 제목 */
 .main-title {
     font-size: 36px;
